@@ -2,7 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0f14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>BC Gym - Plan de Transformación</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
@@ -25,7 +28,9 @@
 
 <!-- APP -->
 <div id="app" class="app hidden">
-  <aside class="sidebar">
+  <button id="menu-toggle" class="menu-toggle" aria-label="Menú">☰</button>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <div class="logo small">BC<span>GYM</span></div>
       <button id="logout-btn" title="Cerrar sesión">⎋</button>

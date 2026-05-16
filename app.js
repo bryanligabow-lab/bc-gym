@@ -110,6 +110,17 @@ const SHOPPING = [
 
 // ===== NAV =====
 function initApp() {
+  // mobile menu toggle
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const menuBtn = document.getElementById('menu-toggle');
+  function closeMenu() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  function openMenu() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+  menuBtn.addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) closeMenu(); else openMenu();
+  });
+  overlay.addEventListener('click', closeMenu);
+
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -117,6 +128,8 @@ function initApp() {
       btn.classList.add('active');
       document.getElementById(btn.dataset.section).classList.add('active');
       if (btn.dataset.section === 'checklist') renderTodayWorkout();
+      closeMenu();
+      window.scrollTo(0, 0);
     });
   });
 

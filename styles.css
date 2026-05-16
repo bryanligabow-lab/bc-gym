@@ -397,20 +397,151 @@ li { margin-bottom: 6px; }
   border-color: var(--blue);
 }
 
-/* mobile */
+/* mobile menu button */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 14px; right: 14px;
+  z-index: 100;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 98;
+}
+.sidebar-overlay.show { display: block; }
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .app { grid-template-columns: 200px 1fr; }
+  .content { padding: 32px 28px; }
+}
+
+/* MOBILE */
 @media (max-width: 768px) {
   .app { grid-template-columns: 1fr; }
+
+  .menu-toggle { display: flex; }
+
   .sidebar {
-    position: relative; height: auto;
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 12px;
-    flex-wrap: wrap;
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px;
+    height: 100vh;
+    z-index: 99;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 8px 0 30px rgba(0,0,0,0.4);
   }
-  .sidebar-header { width: 100%; }
-  .streak-box { margin-top: 0; min-width: 100px; }
-  nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-  .nav-btn { font-size: 13px; padding: 8px 12px; }
-  .content { padding: 24px 18px; }
-  h1 { font-size: 24px; }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-header { margin-bottom: 16px; }
+  nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav-btn { font-size: 14px; padding: 12px 14px; }
+  .streak-box { margin-top: auto; }
+
+  .content { padding: 70px 16px 30px; max-width: 100%; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  h3 { font-size: 16px; }
+  .lead { font-size: 14px; margin-bottom: 18px; }
+
+  .card { padding: 16px; margin-bottom: 14px; border-radius: 12px; }
+  .card.highlight, .card.danger { padding: 16px; }
+
+  .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px 10px; }
+  .stat-num { font-size: 24px; }
+  .stat-label { font-size: 11px; }
+  .big-num { font-size: 22px; }
+
+  /* week grid in 2 rows */
+  .week-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .day-pill { padding: 8px 4px; }
+  .day-pill b { font-size: 12px; }
+  .day-pill span { font-size: 10px; }
+
+  /* tabs scrollable */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    margin: 0 -16px 14px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex-shrink: 0; font-size: 12px; padding: 8px 12px; }
+
+  /* exercise rows */
+  .workout-card { padding: 16px; }
+  .workout-card h2 { font-size: 17px; }
+  .workout-card .meta { font-size: 12px; }
+  .ex-row { padding: 12px; }
+  .ex-title { font-size: 14px; }
+  .ex-meta { font-size: 11px; }
+  .ex-num { width: 24px; height: 24px; font-size: 12px; }
+  .ex-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .ex-stat { padding: 6px 8px; }
+  .ex-stat b { font-size: 10px; }
+  .ex-stat span { font-size: 12px; }
+
+  /* meals */
+  .meal { flex-direction: column; gap: 6px; padding: 12px; }
+  .meal-time { min-width: unset; font-size: 12px; }
+  .meal-content p { font-size: 12px; }
+
+  /* calc */
+  .calc { flex-direction: column; align-items: stretch; }
+  .calc input { width: 100%; }
+  .calc-result { font-size: 13px; }
+
+  /* shopping */
+  .shopping-list { grid-template-columns: 1fr; }
+  .shop-item { font-size: 13px; padding: 10px; }
+
+  /* track */
+  .track-form { grid-template-columns: repeat(2, 1fr); }
+  .track-form button { grid-column: 1 / -1; }
+  .track-row { grid-template-columns: repeat(2, 1fr); font-size: 12px; padding: 10px; }
+  .track-row .del-btn { top: 4px; right: 6px; font-size: 18px; }
+
+  /* daily check */
+  .daily-check, .checks { grid-template-columns: 1fr; gap: 6px; }
+  .daily-check label, .checks label { padding: 10px 12px; font-size: 13px; }
+
+  /* timeline */
+  .timeline { grid-template-columns: 1fr; }
+  .time-card { padding: 16px; }
+
+  /* water */
+  .water-tracker { gap: 6px; }
+  .water-cup { width: 28px; height: 40px; }
+
+  /* login */
+  .login-box { padding: 28px 22px; }
+  .logo { font-size: 30px; }
+
+  /* macro cards stack 1col for clarity */
+  .card.macro { padding: 14px 10px; }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .grid-cards { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(3, 1fr); }
+  .ex-grid { grid-template-columns: 1fr 1fr; }
+  .track-form { grid-template-columns: 1fr; }
+  .content { padding: 70px 12px 24px; }
+  h1 { font-size: 20px; }
 }
