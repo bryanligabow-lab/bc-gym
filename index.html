@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BC Gym - Plan de Transformación</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="login-screen">
+  <div class="login-box">
+    <div class="logo">BC<span>GYM</span></div>
+    <h2>Plan de Transformación</h2>
+    <p class="subtitle">Acceso privado</p>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Usuario" autocomplete="off" required />
+      <input type="password" id="password" placeholder="Contraseña" required />
+      <button type="submit">Ingresar</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo small">BC<span>GYM</span></div>
+      <button id="logout-btn" title="Cerrar sesión">⎋</button>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-section="inicio">🏠 Inicio</button>
+      <button class="nav-btn" data-section="rutina">💪 Rutina</button>
+      <button class="nav-btn" data-section="nutricion">🥗 Nutrición</button>
+      <button class="nav-btn" data-section="seguimiento">📊 Seguimiento</button>
+      <button class="nav-btn" data-section="mentalidad">🧠 Mentalidad</button>
+      <button class="nav-btn" data-section="resultados">🎯 Resultados</button>
+      <button class="nav-btn" data-section="checklist">✅ Día de Hoy</button>
+    </nav>
+    <div class="streak-box">
+      <div class="streak-num" id="streak-num">0</div>
+      <div class="streak-label">días de racha</div>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <!-- INICIO -->
+    <section id="inicio" class="section active">
+      <h1>Bienvenido, Bryan</h1>
+      <p class="lead">Plan completo de transformación: físico atlético en V, masculino y definido. Constancia durante 6-12 meses.</p>
+
+      <div class="grid-cards">
+        <div class="card stat-card">
+          <div class="stat-num" id="weeks-done">0</div>
+          <div class="stat-label">Semanas activas</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="workouts-done">0</div>
+          <div class="stat-label">Entrenamientos completados</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num" id="current-weight">--</div>
+          <div class="stat-label">Peso actual (kg)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📅 Tu semana</h3>
+        <div class="week-grid">
+          <div class="day-pill"><b>Lun</b><span>Empuje</span></div>
+          <div class="day-pill"><b>Mar</b><span>Tirón</span></div>
+          <div class="day-pill"><b>Mié</b><span>Cardio + Abs</span></div>
+          <div class="day-pill"><b>Jue</b><span>Piernas</span></div>
+          <div class="day-pill"><b>Vie</b><span>Hombros V</span></div>
+          <div class="day-pill"><b>Sáb</b><span>Cardio light</span></div>
+          <div class="day-pill rest"><b>Dom</b><span>Descanso</span></div>
+        </div>
+      </div>
+
+      <div class="card highlight">
+        <h3>🔥 Reglas de oro</h3>
+        <ul>
+          <li><b>Constancia &gt; perfección.</b> 80% bien hecho gana siempre.</li>
+          <li><b>Proteína 2g/kg</b> de peso corporal, todos los días.</li>
+          <li><b>Sobrecarga progresiva:</b> sube peso o reps cada semana.</li>
+          <li><b>Duerme 7-9h.</b> Sin sueño no hay músculo.</li>
+          <li><b>Hidratación:</b> 3-4 L de agua al día.</li>
+          <li><b>Mide cintura cada 2 semanas</b>, no solo el peso.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RUTINA -->
+    <section id="rutina" class="section">
+      <h1>💪 Rutina Completa</h1>
+      <p class="lead">4-5 días/semana · 60-75 min por sesión · Cada ejercicio con alternativa para casa.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-day="lun">Lun · Empuje</button>
+        <button class="tab-btn" data-day="mar">Mar · Tirón</button>
+        <button class="tab-btn" data-day="mie">Mié · Cardio+Abs</button>
+        <button class="tab-btn" data-day="jue">Jue · Piernas</button>
+        <button class="tab-btn" data-day="vie">Vie · Hombros V</button>
+      </div>
+
+      <div id="workout-display"></div>
+
+      <div class="card">
+        <h3>📈 Progresión Semanal (6 meses)</h3>
+        <ul>
+          <li><b>Semanas 1-2:</b> Aprende técnica. Peso moderado, 2 reps en reserva.</li>
+          <li><b>Semanas 3-8:</b> Sube 1 rep o 1-2 kg cada semana.</li>
+          <li><b>Semanas 9-12:</b> +1 serie en hombros y espalda.</li>
+          <li><b>Semanas 13-20:</b> Sube peso, baja reps a 6-8 en compuestos.</li>
+          <li><b>Semanas 21-24:</b> Semana descarga (50% volumen) cada 6 semanas.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>⚠️ Si faltas un día</h3>
+        <ul>
+          <li><b>1 día:</b> mueve la rutina un día, no la dupliques.</li>
+          <li><b>2-3 días:</b> retoma donde quedaste, sin compensar.</li>
+          <li><b>1 semana:</b> vuelve con 80% del peso y sube progresivamente.</li>
+        </ul>
+      </div>
+
+      <div class="card danger">
+        <h3>🚫 Errores que debes evitar</h3>
+        <ol>
+          <li>Cargar mucho peso con mala técnica.</li>
+          <li>Saltarte espalda o hombro posterior (arruina la V).</li>
+          <li>Hacer demasiado bíceps y poco dorsal.</li>
+          <li>No descansar (el músculo crece descansando).</li>
+          <li>Cambiar de rutina cada semana.</li>
+          <li>Cardio en exceso (&gt;5h/sem te quita músculo).</li>
+          <li>No registrar pesos: sin progresión no hay crecimiento.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NUTRICIÓN -->
+    <section id="nutricion" class="section">
+      <h1>🥗 Nutrición</h1>
+
+      <div class="card">
+        <h3>🧮 Calculadora de Calorías</h3>
+        <div class="calc">
+          <label>Tu peso (kg): <input type="number" id="calc-weight" value="75" /></label>
+          <button id="calc-btn">Calcular</button>
+        </div>
+        <div id="calc-result" class="calc-result"></div>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card macro pink">
+          <h4>Proteína</h4>
+          <div class="big-num">2 g/kg</div>
+          <p>Innegociable. Pollo, huevos, atún, lentejas, leche.</p>
+        </div>
+        <div class="card macro yellow">
+          <h4>Carbohidratos</h4>
+          <div class="big-num">~45%</div>
+          <p>Arroz, avena, plátano, yuca, papa.</p>
+        </div>
+        <div class="card macro green">
+          <h4>Grasas</h4>
+          <div class="big-num">0.8-1 g/kg</div>
+          <p>Aguacate, maní, aceite oliva, huevo, almendras.</p>
+        </div>
+        <div class="card macro blue">
+          <h4>Agua</h4>
+          <div class="big-num">3-4 L</div>
+          <p>Más si entrenas o hace calor.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🍽 Horario de comidas (5/día)</h3>
+        <div class="meal-list">
+          <div class="meal">
+            <div class="meal-time">7-8 am</div>
+            <div class="meal-content">
+              <b>Desayuno</b>
+              <p>3 huevos + 2 claras revueltos · 1 taza avena con leche · 1 plátano</p>
+            </div>
+          </div>
+          <div class="meal">
+            <div class="meal-time">10-11 am</div>
+            <div class="meal-content">
+              <b>Media mañana</b>
+              <p>Yogurt natural + maní/almendras · O atún con tostadas integrales</p>
+            </div>
+          </div>
+          <div class="meal">
+            <div class="meal-time">1-2 pm</div>
+            <div class="meal-content">
+              <b>Almuerzo</b>
+              <p>150-180 g pollo/carne magra/pescado · 1 taza arroz integral o ½ menestra · ensalada grande con aceite oliva · plátano cocido pequeño</p>
+            </div>
+          </div>
+          <div class="meal">
+            <div class="meal-time">Pre/Post entreno</div>
+            <div class="meal-content">
+              <b>Entrenamiento</b>
+              <p><b>Pre (1h antes):</b> plátano + café · <b>Post (en 1h):</b> batido proteína + plátano + avena</p>
+            </div>
+          </div>
+          <div class="meal">
+            <div class="meal-time">8-9 pm</div>
+            <div class="meal-content">
+              <b>Cena</b>
+              <p>150 g pollo/pescado/atún · verduras al vapor o ensalada · aguacate o huevo extra</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🛒 Lista de compras semanal (Ecuador)</h3>
+        <div id="shopping-list" class="shopping-list">
+          <!-- generated by JS -->
+        </div>
+        <button class="ghost-btn" id="reset-shopping">Reiniciar lista</button>
+      </div>
+
+      <div class="card">
+        <h3>💡 Tips prácticos</h3>
+        <ul>
+          <li><b>Antes de entrenar:</b> carbo simple + café.</li>
+          <li><b>Después de entrenar:</b> proteína + carbo en 1h.</li>
+          <li><b>Ansiedad:</b> come cada 3-4h, llena el plato con verduras.</li>
+          <li><b>Saliendo con amigos:</b> proteína a la plancha + ensalada + arroz. Máx 2-3 tragos.</li>
+          <li><b>Meal prep:</b> cocina los domingos.</li>
+          <li><b>App tracker:</b> MyFitnessPal o FatSecret las primeras 4 semanas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEGUIMIENTO -->
+    <section id="seguimiento" class="section">
+      <h1>📊 Seguimiento Corporal</h1>
+
+      <div class="card">
+        <h3>⚖️ Registra tu progreso</h3>
+        <div class="track-form">
+          <label>Fecha <input type="date" id="track-date" /></label>
+          <label>Peso (kg) <input type="number" step="0.1" id="track-weight" /></label>
+          <label>Cintura (cm) <input type="number" step="0.1" id="track-waist" /></label>
+          <label>Pecho (cm) <input type="number" step="0.1" id="track-chest" /></label>
+          <label>Brazo (cm) <input type="number" step="0.1" id="track-arm" /></label>
+          <button id="add-track">Agregar registro</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📈 Historial</h3>
+        <div id="track-history" class="track-history">
+          <p class="muted">Aún no has registrado mediciones.</p>
+        </div>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <h4>🎯 Expectativas mensuales</h4>
+          <ul>
+            <li>Pérdida grasa: <b>0.5-1 kg/mes</b></li>
+            <li>Ganancia músculo: <b>0.5-1 kg/mes</b> (1er año)</li>
+            <li>Recomposición: peso estable, espejo cambia</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>📸 Fotos de progreso</h4>
+          <ul>
+            <li>Cada 4 semanas</li>
+            <li>Frente / lado / espalda</li>
+            <li>Misma luz, misma hora (mañana)</li>
+            <li>En ayunas, ropa mínima</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>✅ Vas bien si...</h4>
+          <ul>
+            <li>Cintura baja</li>
+            <li>Pesos en gym suben/mantienen</li>
+            <li>Energía estable</li>
+            <li>Sueño bueno</li>
+          </ul>
+        </div>
+        <div class="card danger">
+          <h4>⚠️ Sobreentrenamiento</h4>
+          <ul>
+            <li>Insomnio</li>
+            <li>Pesos bajando 3+ semanas</li>
+            <li>Sin hambre o mucha ansiedad</li>
+            <li>Ánimo bajo</li>
+            <li>Lesiones pequeñas constantes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔄 Ajustes</h3>
+        <ul>
+          <li><b>Sube calorías</b> si pierdes fuerza 3 sem seguidas o bajas &gt;1.5 kg/sem.</li>
+          <li><b>Baja calorías</b> si no bajas grasa en 3 sem.</li>
+          <li><b>Definición pura</b> cuando tengas base muscular (mes 4-6+).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MENTALIDAD -->
+    <section id="mentalidad" class="section">
+      <h1>🧠 Mentalidad y Disciplina</h1>
+
+      <div class="card highlight">
+        <h3>💎 La verdad</h3>
+        <p>La motivación se acaba en 2 semanas. Lo que queda es <b>el hábito</b>. Tu trabajo es hacer del gimnasio algo automático, no algo emocionante. Después de 2-3 meses, no entrenar te incomodará más que entrenar.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="card">
+          <h4>🔒 Constancia</h4>
+          <ul>
+            <li><b>80/20:</b> perfecto 80% del tiempo</li>
+            <li><b>No rompas la cadena:</b> marca cada día</li>
+            <li><b>Identidad:</b> "soy alguien que entrena"</li>
+            <li><b>Corto &gt; nada:</b> 30 min vale más que 0</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🚫 Cómo no abandonar</h4>
+          <ul>
+            <li>Compañero de gym o accountability</li>
+            <li>Mini-objetivos mensuales</li>
+            <li>Semanas malas existen — vuelve sin culpa</li>
+            <li>Mide por mes, no por día</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⚡ Testosterona natural</h4>
+          <ul>
+            <li>Sueño 7-9h reales, antes de 11pm</li>
+            <li>Sol 15-20 min diarios</li>
+            <li>Levantar pesado (sentadilla, peso muerto)</li>
+            <li>Reducir alcohol (máx 1-2/sem)</li>
+            <li>Bajar grasa abdominal</li>
+            <li>Zinc, magnesio, vitamina D</li>
+            <li>Manejar estrés</li>
+            <li>Menos pantallas nocturnas</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🔋 Energía diaria</h4>
+          <ul>
+            <li>Come cada 3-4h</li>
+            <li>Café antes del entreno</li>
+            <li>Camina 8-10 mil pasos</li>
+            <li>No saltes comidas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🌙 Tu chequeo diario</h3>
+        <div class="daily-check">
+          <label><input type="checkbox" data-habit="sleep" /> Dormí 7-9h</label>
+          <label><input type="checkbox" data-habit="water" /> Bebí 3L+ agua</label>
+          <label><input type="checkbox" data-habit="protein" /> Comí mi proteína</label>
+          <label><input type="checkbox" data-habit="train" /> Entrené o caminé</label>
+          <label><input type="checkbox" data-habit="sun" /> 15+ min de sol</label>
+          <label><input type="checkbox" data-habit="meals" /> 4-5 comidas</label>
+        </div>
+        <button id="save-day" class="primary-btn">Cerrar el día</button>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="section">
+      <h1>🎯 Resultados Esperados</h1>
+
+      <div class="timeline">
+        <div class="time-card">
+          <div class="time-badge">3 meses</div>
+          <ul>
+            <li>Hombros visiblemente más anchos</li>
+            <li>Cintura -3 a -6 cm</li>
+            <li>Postura mejorada (V leve visible)</li>
+            <li>Pecho con forma básica</li>
+            <li>Más fuerza en todos los ejercicios</li>
+            <li class="muted">Aún no esperes abdomen marcado</li>
+          </ul>
+        </div>
+        <div class="time-card">
+          <div class="time-badge gold">6 meses</div>
+          <ul>
+            <li>Forma en V claramente visible</li>
+            <li>Abdomen plano, posible marca superior</li>
+            <li>Brazos con definición</li>
+            <li>Camisetas M-L se ven bien</li>
+            <li>Cambio físico evidente en fotos</li>
+            <li>−5 a −8 kg grasa, +3 a +5 kg músculo</li>
+          </ul>
+        </div>
+        <div class="time-card">
+          <div class="time-badge plat">1 año</div>
+          <ul>
+            <li>Físico atlético tipo modelo fitness amateur</li>
+            <li>Abdomen marcado (4-6 paquetes según genética)</li>
+            <li>Brazos definidos</li>
+            <li>Espalda en V evidente sin camiseta</li>
+            <li>Físico del que estarás orgulloso</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card highlight">
+        <h3>💯 La verdad honesta</h3>
+        <p>Un físico atlético, definido, en V, masculino y estético tipo nadador o modelo fitness es <b>100% alcanzable de forma natural</b> en 6-12 meses con constancia.</p>
+        <p>No es el cuerpo de un culturista (eso requiere genética + años + a veces esteroides), pero el cuerpo que pediste — atlético, masculino, definido — está completamente a tu alcance.</p>
+        <p class="big-text"><b>La única variable que decide tu éxito es la constancia. 12 meses.</b></p>
+      </div>
+    </section>
+
+    <!-- CHECKLIST DEL DÍA -->
+    <section id="checklist" class="section">
+      <h1>✅ Día de Hoy</h1>
+      <p class="lead">Marca todo lo que cumplas hoy. Se guarda automáticamente.</p>
+
+      <div class="card">
+        <h3 id="today-workout-title">Entrenamiento de hoy</h3>
+        <div id="today-workout"></div>
+      </div>
+
+      <div class="card">
+        <h3>🍽 Comidas del día</h3>
+        <div class="checks">
+          <label><input type="checkbox" data-meal="1" /> Desayuno</label>
+          <label><input type="checkbox" data-meal="2" /> Media mañana</label>
+          <label><input type="checkbox" data-meal="3" /> Almuerzo</label>
+          <label><input type="checkbox" data-meal="4" /> Pre/Post entreno</label>
+          <label><input type="checkbox" data-meal="5" /> Cena</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💧 Vasos de agua (250ml c/u)</h3>
+        <div class="water-tracker" id="water-tracker"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
